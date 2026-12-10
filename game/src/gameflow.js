@@ -39,8 +39,9 @@ export function tick(s, g, dt) {
   updateFlippers(flippers, dt);
   if (s.phase === 'serve') {
     chargePlunger(s, dt, inp.space);
-    if (inp.spaceDown) {
-      inp.spaceDown = false;
+    if (inp.spaceUp) {
+      inp.spaceUp = false;
+      if (!s.charging && s.plunger <= 0) { s.charging = true; s.plunger = 0.15; }
       const rel = releasePlunger(s);
       if (rel) {
         const tier = TIERS[rel.tier];
@@ -152,6 +153,7 @@ export function tick(s, g, dt) {
   tickTilt(s, dt);
   updateEffects(s, dt);
   inp.spaceDown = false;
+  inp.spaceUp = false;
   if (drain === 'drain' || drain2 === 'drain') {
     const r = onDrain(s, g);
     if (r === 'drain') addLog(s, 'BALL LOST — RUNS STAY ON BOARD');

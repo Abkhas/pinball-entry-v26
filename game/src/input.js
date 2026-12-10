@@ -4,7 +4,7 @@
 export function inputState() {
   return {
     left: false, right: false, space: false, nudge: false,
-    spaceDown: false, nudgeDown: false, restart: false,
+    spaceDown: false, spaceUp: false, nudgeDown: false, restart: false,
   };
 }
 export function bindInput(inp, canvas, onSpace, onNudge) {
@@ -18,7 +18,7 @@ export function bindInput(inp, canvas, onSpace, onNudge) {
   const up = (e) => {
     if (e.code === 'KeyZ' || e.code === 'ArrowLeft') inp.left = false;
     if (e.code === 'Slash' || e.code === 'ArrowRight') inp.right = false;
-    if (e.code === 'Space') { inp.space = false; onSpace(false); }
+    if (e.code === 'Space') { inp.space = false; inp.spaceUp = true; onSpace(false); }
     if (e.code === 'KeyN') inp.nudge = false;
   };
   window.addEventListener('keydown', down);
